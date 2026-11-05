@@ -1,0 +1,136 @@
+/* Floating nav pill, sits inside the hero canvas */
+.nav {
+  position: absolute;
+  left: 250px;
+  top: 5px;
+  width: 682px;
+  height: 64px;
+  border-radius: 32px;
+  z-index: 400;
+  background: rgba(255, 255, 255, 0.008);
+  border: 1px solid rgba(255, 255, 255, 0.105);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.mark {
+  position: absolute;
+  left: 21px;
+  top: 19px;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 6px rgba(60, 224, 255, 0.75));
+}
+
+.wm {
+  position: absolute;
+  left: 50px;
+  top: 0;
+  white-space: nowrap;
+}
+
+.wm .kick {
+  position: absolute;
+  left: 3px;
+  top: 20px;
+  font-size: 4.4px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  opacity: 0.92;
+}
+
+.wm .name {
+  position: absolute;
+  left: 0;
+  top: 26px;
+  font-family: Poppins, sans-serif;
+  font-weight: 900;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.links {
+  position: absolute;
+  left: 156px;
+  top: 0;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.links a {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  transition: opacity 0.25s;
+}
+
+.links a:hover {
+  opacity: 0.65;
+}
+
+/* Nav CTA: the glow button, positioned in the pill */
+.nav .btn {
+  position: absolute;
+  left: 535px;
+  top: 11.5px;
+  width: 125.5px;
+  height: 39.5px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav .btn::before {
+  left: 22%;
+  right: 38%;
+}
+
+@media (max-width: 700px) {
+  .nav {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    max-width: 500px;
+    height: 58px;
+    margin-top: 12px;
+  }
+  .mark {
+    left: 16px;
+    top: 17px;
+    width: 26px;
+    height: 26px;
+  }
+  .wm {
+    left: 49px;
+    top: 0;
+    height: 100%;
+  }
+  .wm .kick {
+    top: calc(50% - 15px);
+  }
+  .wm .name {
+    top: calc(50% - 9px);
+    font-size: 18px;
+    transform: scaleX(0.88);
+    transform-origin: left center;
+  }
+  .links {
+    display: none;
+  }
+  .nav .btn {
+    position: absolute;
+    right: 8px;
+    top: 9px;
+    left: auto;
+    width: auto;
+    height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,37 @@
+/* Expandable questions */
+.faq { max-width: 820px; margin: 0 auto; }
+
+.faq details { border-top: 1px solid rgba(255, 255, 255, .08); }
+.faq details:last-child { border-bottom: 1px solid rgba(255, 255, 255, .08); }
+
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 0;
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "+";
+  font-size: 22px;
+  font-weight: 300;
+  color: #3fe3ff;
+  transition: transform .25s;
+}
+
+.faq details[open] summary::after { transform: rotate(45deg); }
+
+.faq details p {
+  color: #8d939c;
+  font-size: 15px;
+  line-height: 1.7;
+  padding: 0 0 24px;
+  max-width: 66ch;
+}

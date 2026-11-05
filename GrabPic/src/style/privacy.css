@@ -1,0 +1,14 @@
+/* Three privacy cards */
+.priv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+.priv > div {
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 18px;
+  padding: 30px;
+  background: rgba(255, 255, 255, .015);
+}
+
+.priv h3 { font-size: 18px; font-weight: 700; }
+.priv p { color: #8d939c; font-size: 14px; margin-top: 8px; line-height: 1.6; }
+
+@media (max-width: 960px) { .priv { grid-template-columns: 1fr; } }

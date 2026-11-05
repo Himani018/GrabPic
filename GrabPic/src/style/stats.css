@@ -1,0 +1,30 @@
+/* Four figures in one bordered strip */
+.stats3 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.stats3 > div {
+  padding: 30px 28px;
+  border-left: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(255, 255, 255, .012);
+}
+
+.stats3 > div:first-child { border-left: 0; }
+
+.stats3 b {
+  display: block;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.stats3 span { font-size: 13px; color: #8d939c; }
+
+@media (max-width: 960px) {
+  .stats3 { grid-template-columns: 1fr 1fr; }
+  .stats3 > div:nth-child(3) { border-left: 0; }
+}

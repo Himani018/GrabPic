@@ -1,0 +1,18 @@
+/* Global reset, base type, and page background */
+*,
+*::before,
+*::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html,
+body { background: #020204; }
+
+body {
+  font-family: Poppins, Inter, system-ui, sans-serif;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }

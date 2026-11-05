@@ -1,0 +1,259 @@
+/* Hero: full-height stage with a fixed 1172x560 design canvas scaled by --k */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #020204;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(40, 120, 255, 0) 38%, rgba(40, 120, 255, .05) 56%,
+      rgba(40, 120, 255, .06) 70%, rgba(40, 120, 255, .03) 100%),
+    #020204;
+}
+
+.canvas {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1172px;
+  height: 657px;
+  transform: translateX(-50%) scale(var(--k, 1));
+  transform-origin: 50% 0;
+}
+
+.canvas > * { position: absolute; }
+
+/* Badge */
+.badge {
+  left: 462px;
+  top: 95px;
+  width: 250px;
+  height: 39px;
+  border-radius: 12px;
+  z-index: 300;
+  border: 1px solid rgba(255, 255, 255, .115);
+  background: linear-gradient(to top,
+    rgba(190, 225, 255, .175) 0px, rgba(190, 225, 255, .128) 2px, rgba(190, 225, 255, .075) 4px,
+    rgba(190, 225, 255, .026) 6px, rgba(255, 255, 255, .012) 9px, rgba(255, 255, 255, .012) 100%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+
+.badge i {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to top,
+    #46afc8 0px, #35abc7 2px, #0b859d 4px, #026c84 6px, #004e66 8px,
+    #053f58 10px, #012c3d 12px, #031a2a 14px, #061125 16px, #090f25 19px,
+    #090c1c 23px, #060d16 29px);
+  box-shadow: inset 1px 0 0 rgba(150, 220, 250, .40), inset -1px 0 0 rgba(150, 220, 250, .52),
+    0 0 6px rgba(60, 190, 230, .20), 0 3px 8px -5px rgba(90, 220, 255, .6);
+}
+
+.badge i svg { width: 14px; height: 16px; position: relative; top: -1px; }
+
+.badge b {
+  position: absolute;
+  left: 45px;
+  top: 0;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, .94);
+  white-space: nowrap;
+  padding-top: 1.5px;
+}
+
+/* Headline and sub: a zero-width anchor on the design centre (x = 586) */
+.h1,
+.sub {
+  left: 586px;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 300;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.h1 {
+  top: 172px;
+  font-family: Poppins, sans-serif;
+  font-weight: 900;
+  font-size: 54px;
+  line-height: 1;
+  letter-spacing: -.004em;
+  word-spacing: .175em;
+  text-transform: uppercase;
+  text-shadow: 0 0 34px rgba(130, 180, 255, .22);
+}
+
+.h1 .line {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.h1 .l1 { top: 0; }
+.h1 .l2 { top: 54px; }
+
+.sub {
+  top: 286px;
+  font-size: 13.2px;
+  line-height: 1;
+  color: #a9aeb5;
+}
+
+.sub .line {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.sub .line:nth-child(1) { top: 0; }
+.sub .line:nth-child(2) { top: 16px; }
+.sub b { font-weight: 600; color: #fff; }
+
+/* Hero CTA: glow button without the top streak */
+.cta2 {
+  left: 530px;
+  top: 353px;
+  width: 121px;
+  height: 54.5px;
+  border-radius: 13px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  z-index: 300;
+  --hair: none;
+}
+
+.cta2::before { display: none; }
+
+/* Floating camera button, bottom-right of the hero */
+.cam {
+  position: absolute;
+  right: 16px;
+  bottom: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #2446ff;
+  display: grid;
+  place-items: center;
+  z-index: 300;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .5);
+}
+
+.cam svg { width: 26px; height: 26px; }
+
+.cam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(36, 70, 255, .55);
+  animation: pulse 2.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: .75; }
+  70% { transform: scale(1.4); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Phone: the canvas becomes a flow column */
+@media (max-width: 700px) {
+  .hero-stage { height: auto; min-height: 100dvh; }
+
+  .canvas {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+    overflow: hidden;
+  }
+
+  .canvas > * { position: static; }
+
+  .badge {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin-top: 18px;
+    width: auto;
+    max-width: 100%;
+    height: 36px;
+    border-radius: 18px;
+  }
+
+  .badge b { position: relative; left: auto; top: auto; height: 36px; padding: 0 15px 0 42px; font-size: 12.5px; }
+  .badge i { top: 4px; left: 4px; width: 28px; height: 28px; }
+
+  .h1,
+  .sub {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .h1 {
+    font-size: clamp(28px, 7.6vw, 34px);
+    line-height: 1.06;
+    letter-spacing: -.01em;
+    max-width: 7.4em;
+    margin-top: 16px;
+    text-transform: uppercase;
+  }
+
+  .h1 .line { position: static; transform: none; display: block; }
+  .h1 .l1, .h1 .l2 { top: auto; }
+
+  .sub { font-size: 14px; line-height: 1.5; max-width: 340px; margin-top: 12px; }
+  .sub .line { position: static; transform: none; display: block; white-space: normal; }
+  .sub .line:nth-child(n) { top: auto; }
+
+  .cta2 {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin-top: 18px;
+    width: auto;
+    min-width: 158px;
+    height: 52px;
+    padding: 0 26px;
+    font-size: 16px;
+  }
+
+  .cam { width: 54px; height: 54px; right: 14px; bottom: 16px; }
+}

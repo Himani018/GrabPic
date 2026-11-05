@@ -1,0 +1,61 @@
+/* Shared layout for the sections below the hero */
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+.site { position: relative; background: #020204; color: #fff; }
+
+.site section {
+  position: relative;
+  padding: 112px 0;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+}
+
+.kick2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #3fe3ff;
+}
+
+.site h2 {
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin-top: 14px;
+  max-width: 20ch;
+}
+
+.site .lead {
+  color: #a9aeb5;
+  font-size: 16px;
+  margin-top: 16px;
+  max-width: 56ch;
+  line-height: 1.6;
+}
+
+.sechead {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 52px;
+}
+
+.sechead p {
+  color: #a9aeb5;
+  justify-self: end;
+  max-width: 40ch;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .sechead { grid-template-columns: 1fr; }
+  .sechead p { justify-self: start; }
+}
+
+@media (max-width: 560px) {
+  .wrap { padding: 0 20px; }
+  .site section { padding: 80px 0; }
+}
