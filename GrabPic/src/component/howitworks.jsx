@@ -1,8 +1,9 @@
-import '../style/howitworks.css'
-import '../style/btn.css'
-import { organizerSteps, guestSteps } from '../data/content.js'
+import '../style/howitworks.css';
+import '../style/btn.css';
+import { organizerSteps, guestSteps } from '../data/content.js';
+import { Link } from 'react-router-dom';
 
-function FlowCard({ id, title, text, steps, cta }) {
+function FlowCard({ id, title, text, steps, cta, to }) {
   return (
     <div className="flowcard" id={id}>
       <h3>{title}</h3>
@@ -18,9 +19,9 @@ function FlowCard({ id, title, text, steps, cta }) {
           </li>
         ))}
       </ol>
-      <a className="btn lg" href="#">
+      <Link className="btn lg" to={to}>
         <span>{cta}</span>
-      </a>
+      </Link>
     </div>
   )
 }
@@ -43,6 +44,7 @@ export default function HowItWorks() {
             text="Create an album, share it, and let the photos process in the background."
             steps={organizerSteps}
             cta="Create an event"
+            to="/organizer"
           />
           <FlowCard
             id="guest"
@@ -50,6 +52,7 @@ export default function HowItWorks() {
             text="No account, no install. Just a selfie and a few taps."
             steps={guestSteps}
             cta="Try a selfie"
+            to="/guest"
           />
         </div>
       </div>

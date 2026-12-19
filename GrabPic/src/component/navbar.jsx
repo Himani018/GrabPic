@@ -36,7 +36,7 @@ export default function Navbar() {
         <a href="#faq">Support</a>
       </div>
 
-      <a className="btn" href="#gallery">
+      <a className="btn" href="#how">
         <span>Find my photos</span>
       </a>
     </nav>

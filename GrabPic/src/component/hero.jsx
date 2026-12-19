@@ -60,7 +60,7 @@ export default function Hero() {
           <span className="line">from the event, found in seconds and deleted on your schedule.</span>
         </p>
 
-        <a className="btn cta2" href="#gallery">
+        <a className="btn cta2" href="#how">
           <span>Try a selfie</span>
         </a>
 
