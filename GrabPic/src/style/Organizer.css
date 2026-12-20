@@ -1,0 +1,71 @@
+body {
+  margin: 0;
+  height: 100vh;
+}
+.OrgSignIn {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 280px;
+  max-width: 420px;
+  min-height: 500px;
+  padding: 40px 36px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: #0b0d12;
+}
+.OrgPage {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+}
+.GreyText {
+  color: #8d939c;
+}
+.TopLine {
+  font-size: 12px;
+  color: #3fe3ff;
+  font-variant-numeric: tabular-nums;
+}
+.forms {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  label {
+    color: #8d939c;
+  }
+  input {
+    height: 48px;
+    border-radius: 12px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  input::placeholder {
+    color: #5d636b;
+  }
+  button{
+  padding: 0 0 0 6px;
+  border: 0;
+  background: none;
+  color: #3fe3ff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  }
+}
+@media (max-width: 560px) {
+  .OrgPage {
+    padding: 24px 16px;
+  }
+
+  .OrgSignIn {
+    padding: 28px 22px;
+    min-height: 0;
+  }
+}
