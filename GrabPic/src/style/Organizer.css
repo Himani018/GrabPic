@@ -137,3 +137,135 @@ body {
     min-height: 0;
   }
 }
+ /* Event create */
+ .OrgError {
+  margin: 0;
+  font-size: 13px;
+  color: #ff6b6b;
+}
+
+.forms input[type="file"] {
+  height: auto;
+  padding: 20px 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #8d939c;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.forms input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #020204;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.forms input[type="file"]:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.forms input[type="file"]:focus {
+  border-color: #3fe3ff;
+  box-shadow: 0 0 0 3px rgba(63, 227, 255, 0.15);
+}
+.forms input[type="date"],
+.forms input[type="text"][placeholder*="date"] {
+  color-scheme: dark;
+}
+
+.forms input[type="date"] {
+  color: #c9ced6;
+  font-family: Poppins, Inter, system-ui, sans-serif;
+  font-size: 14px;
+  letter-spacing: .02em;
+}
+
+.forms input[type="date"]::-webkit-datetime-edit {
+  padding: 0;
+}
+
+.forms input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+.forms input[type="date"]::-webkit-datetime-edit-text,
+.forms input[type="date"]::-webkit-datetime-edit-month-field,
+.forms input[type="date"]::-webkit-datetime-edit-day-field,
+.forms input[type="date"]::-webkit-datetime-edit-year-field {
+  color: #c9ced6;
+}
+
+.forms input[type="date"]::-webkit-datetime-edit-month-field:focus,
+.forms input[type="date"]::-webkit-datetime-edit-day-field:focus,
+.forms input[type="date"]::-webkit-datetime-edit-year-field:focus {
+  background: rgba(63, 227, 255, .2);
+  color: #fff;
+  border-radius: 4px;
+  outline: none;
+}
+
+.forms input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(.7);
+  opacity: .8;
+  cursor: pointer;
+}
+
+.forms input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.DateRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.DateRow .forms {
+  margin-top: 0;
+}
+.DateField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.DateField input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 561px) {
+  .DateRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .forms input[type="date"],
+  .forms input[type="text"][placeholder*="date"] {
+    font-size: 16px;
+  }
+
+  .forms input[type="file"] {
+    padding: 18px 12px;
+    font-size: 13px;
+  }
+
+  .forms input[type="file"]::file-selector-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .forms input[type="file"]::file-selector-button {
+    display: block;
+    margin: 0 0 8px;
+  }
+}
