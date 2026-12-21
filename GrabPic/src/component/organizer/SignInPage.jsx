@@ -1,23 +1,49 @@
-import React from 'react'
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import '../../style/Organizer.css';
 function SignInPage() {
+  const navigate = useNavigate();
+  const [IsSignUp, setIsSignUp] = useState(false);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    navigate('/organizer/create');
+  }
+  const toggleMode=()=>{
+    setIsSignUp((prev)=>(!prev));
+  }
+
   return (
-  <div className='OrgPage'>
-    <div className="OrgSignIn">
-      <p className='TopLine'> ORGANIZER ACCOUNT </p>
-      <h1>Welcome back. </h1>
-      <p className='GreyText'>Sign in to manage your events and share albums with guests.</p>
-     
-        <form action="" className='forms'>
+    <div className='OrgPage'>
+      <div className="OrgSignIn">
+        <p className='TopLine'> ORGANIZER ACCOUNT </p>
+       <h1>{IsSignUp ? 'Create account' : 'Welcome back.'}</h1>
+       <p className='GreyText'>{IsSignUp ? 'Start an event in minutes. Guests never need an account.' : 'Sign in to manage your events and share albums with guests.'}</p>
+
+        <form action="" className='forms' onSubmit={handleSubmit}>
+          {IsSignUp && (
+            <>
+              <label htmlFor="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder='Enter your name' autoComplete="name" required />
+            </>
+          )}
+
           <label htmlFor="email">Email</label>
-          <input type="email" placeholder='Enter email'/>
+          <input id="email" name="email" type="email" placeholder='Enter email' required />
           <label htmlFor="pass">Password</label>
-          <input type="password" placeholder='Enter password' />
-          <button>Sign in</button>
+          <input id='pass' name="pass" type="password" placeholder='Enter password' required/>
+          <button>{IsSignUp ? 'Create account' : 'Sign in'}</button>
+
         </form>
-    
+        <p className='GreyText'> {IsSignUp ? 'Already have an account?' : 'New to GrabPic?'}
+          <span>
+          <button type="button" className='CreateOneHaveOne' onClick={toggleMode}>
+            {IsSignUp? 'Sign in' : 'Create an account'}
+          </button>
+          </span></p>
+
+      </div>
     </div>
-  </div>
   )
 }
 
