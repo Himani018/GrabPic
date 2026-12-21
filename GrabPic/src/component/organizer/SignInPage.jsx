@@ -7,7 +7,8 @@ function SignInPage() {
   const [IsSignUp, setIsSignUp] = useState(false);
   const handleSubmit = (e) => {
     e.preventDefault();
-    navigate('/organizer/create');
+    if (IsSignUp) sessionStorage.setItem('organizerName', new FormData(e.currentTarget).get('name'));
+    navigate('/organizer/events');
   }
   const toggleMode=()=>{
     setIsSignUp((prev)=>(!prev));

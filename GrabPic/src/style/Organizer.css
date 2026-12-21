@@ -2,6 +2,85 @@ body {
   margin: 0;
   min-height: 100vh;
 }
+
+/* Shared organizer layout and top bar */
+.OrganizerLayout {
+  min-height: 100dvh;
+  background: #050607;
+}
+.OrgNav {
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+}
+.OrgNavInner {
+  position: relative;
+  max-width: 1200px;
+  min-height: 76px;
+  margin: auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.OrgBrand, .OrgNavLinks, .OrgNavPages, .OrgAccount {
+  display: flex;
+  align-items: center;
+}
+.OrgBrand { gap: 14px; font-weight: 900; font-size: 20px; }
+.OrgMark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, white 0 27%, #35d8ff 30%, #0a86d8 100%);
+}
+.OrgNavLinks { flex: 1; justify-content: flex-end; }
+.OrgNavPages { position: absolute; left: 50%; transform: translateX(-50%); gap: 26px; }
+.OrgNavPages a.active, .OrgNavPages a:hover { color: #3fe3ff; }
+.OrgAccount { gap: 16px; color: #8d939c; }
+.OrgAccount a { border: 1px solid #303235; border-radius: 999px; padding: 8px 18px; color: #c9ced6; }
+.OrgMenuButton { display: none; }
+
+/* Events dashboard */
+.EventsPage { max-width: 1156px; margin: auto; padding: 40px 28px 56px; }
+.EventsHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+.EventsHeading .TopLine { margin: 0 0 10px; letter-spacing: .14em; }
+.EventsHeading h1 { font-size: clamp(32px, 4vw, 44px); line-height: 1.1; font-weight: 800; }
+.EventButton {
+  padding: 13px 24px;
+  border-radius: 15px;
+  background: linear-gradient(to top, #0596b3, #0a4f5e 45%, #0b0d12);
+  font-weight: 600;
+  text-align: center;
+}
+.EventsGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.EventCard { min-width: 0; overflow: hidden; border: 1px solid #25272a; border-radius: 20px; background: #0b0d10; }
+.EventCard:hover { border-color: #326b76; }
+.EventCover { height: 130px; background: linear-gradient(120deg, #19263e, #101522 70%, #151221); }
+.EventInfo { padding: 20px 22px; }
+.EventTitle { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.EventTitle h2 { font-size: 19px; font-weight: 600; }
+.EventBadge { color: #3fe3ff; border: 1px solid #226573; border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; }
+.EventBadge.Closed { color: #969ca5; border-color: #303235; }
+.EventInfo p { margin-top: 8px; color: #8d939c; font-size: 14px; }
+.OrganizerLayout .OrgPage { min-height: 0; }
+.OrganizerLayout .OrgSignIn { max-width: 720px; min-height: 0; }
+
+/* Organizer navigation and dashboard on smaller screens */
+@media (max-width: 900px) {
+  .EventsGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .OrgNavInner { min-height: 60px; padding: 0 16px; }
+  .OrgMenuButton { display: block; border: 0; background: none; color: #c9ced6; font-size: 22px; }
+  .OrgNavLinks { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 16px; background: #0b0d12; border-bottom: 1px solid #303235; z-index: 2; }
+  .OrgNavLinks.MenuOpen, .OrgNavPages { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .OrgNavPages { position: static; transform: none; }
+  .OrgAccount { margin-top: 16px; }
+  .EventsPage { padding: 24px 16px 32px; }
+  .EventsHeading { align-items: stretch; flex-direction: column; margin-bottom: 20px; }
+  .EventsGrid { grid-template-columns: 1fr; gap: 14px; }
+  .EventCover { height: 80px; }
+  .EventInfo { padding: 14px 16px; }
+}
 .OrgSignIn {
   box-sizing: border-box;
   width: 100%;

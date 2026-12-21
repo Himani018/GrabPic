@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { getEvents, events } from '../../data/events'
 import '../../style/Organizer.css';
 
 const MAX_ZIP_SIZE = 500 * 1024 * 1024 // 500 MB
@@ -14,6 +15,10 @@ function isImage(file) {
 
 function isZip(file) {
   return file.type === 'application/zip' || file.name.toLowerCase().endsWith('.zip')
+}
+
+function makeEventId() {
+  return Math.random().toString(36).slice(2, 8)
 }
 
 function CreateEventForm() {
@@ -38,7 +43,7 @@ function CreateEventForm() {
       seterror('Choose at least one photo or a ZIP file.')
       return
     }
-        const badFile = files.find((file) => !isImage(file) && !isZip(file))
+    const badFile = files.find((file) => !isImage(file) && !isZip(file))
     if (badFile) {
       seterror(`"${badFile.name}" is not a photo or ZIP file.`)
       return
@@ -49,8 +54,11 @@ function CreateEventForm() {
       seterror(`"${bigZip.name}" is larger than 500 MB.`)
       return
     }
-
-    navigate('/organizer/event/demo123')
+    const eventId = makeEventId()
+    const createdEvents = getEvents().slice(0, -events.length)
+    createdEvents.unshift({ id: eventId, name: formData.get('Ename'), eventDate: startDate, albumEndDate: endDate, status: 'Open' })
+    sessionStorage.setItem('createdEvents', JSON.stringify(createdEvents))
+    navigate(`/organizer/event/${eventId}`)
   }
 
   return (
@@ -59,7 +67,7 @@ function CreateEventForm() {
         <p className='TopLine'> NEW EVENT </p>
         <h1>Create an event</h1>
         <p className='GreyText'>Upload your photos and set when the album closes.</p>
-        <form  className='forms' onSubmit={handleSubmit} >
+        <form className='forms' onSubmit={handleSubmit} >
           <label htmlFor="Ename">Event name</label>
           <input id="Ename" name="Ename" type="text" placeholder='Enter Event name' required />
 
@@ -74,7 +82,7 @@ function CreateEventForm() {
               <input id="Edate" name="Edate" type="date" placeholder='Enter the closing date' required />
             </div>
           </div>
-          
+
           <label htmlFor="photos">Photos or ZIP file</label>
           <input id="photos" name="photos" type="file" accept="image/*,.zip,application/zip" multiple />
           {error && <p className='OrgError'>{error}</p>}
