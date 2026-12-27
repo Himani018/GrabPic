@@ -1,4 +1,4 @@
-const {Schema , model } = require('mongoose');
+import mongoose from 'mongoose'
 
 const organizerSchema = new mongoose.Schema({
   name:{

@@ -1,16 +1,21 @@
-const express = require ('express');
-const mongoose = require('mongoose')
-const connectDB= require("./config/db")
-const dotenv = require('dotenv')
+import express from 'express'
+import connectDB from './config/db.js';
+import dotenv from 'dotenv'
+import cors from 'cors'
+import organizerRouter from './router/organizerRouter.js';
 const app = express();
+app.use(cors());
+app.use(express.json());
+app.use('/api/organizer',organizerRouter);
 dotenv.config();
 connectDB();
-const port = process.env.PORT;
+const PORT = process.env.PORT;
 
 app.get('/',(req,res)=>{
   res.send("hey");
 })
-
+// connectDB().then(()=>{
 app.listen(PORT, ()=>{
-  console.log("server is up");
+  console.log("server is up on :",`http://localhost:${PORT}`);
 })
+// })
