@@ -4,7 +4,7 @@ import { Link, NavLink } from 'react-router-dom'
 function OrganizerNav() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
-  const name = sessionStorage.getItem('organizerName') || 'Himani'
+  const name = sessionStorage.getItem('orgName') || 'User'
 
   return (
     <header className='OrgNav'>

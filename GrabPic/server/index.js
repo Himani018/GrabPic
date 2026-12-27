@@ -1,13 +1,16 @@
+import 'dotenv/config';
 import express from 'express'
 import connectDB from './config/db.js';
-import dotenv from 'dotenv'
 import cors from 'cors'
 import organizerRouter from './router/organizerRouter.js';
+
 const app = express();
 app.use(cors());
 app.use(express.json());
+
 app.use('/api/organizer',organizerRouter);
-dotenv.config();
+app.use('/api/orgnizer',organizerRouter);
+
 connectDB();
 const PORT = process.env.PORT;
 
