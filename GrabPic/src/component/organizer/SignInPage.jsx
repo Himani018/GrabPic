@@ -7,30 +7,44 @@ function SignInPage() {
 
   const navigate = useNavigate();
   const [IsSignUp, setIsSignUp] = useState(false);
- const[Ferror,setFerror] =useState('');  //Ferror->means Form error
+  const [Ferror, setFerror] = useState('');  //Ferror->means Form error
   const handleSubmit = async (e) => {
 
     e.preventDefault();
-    const form=new FormData(e.currentTarget);
+    const form = new FormData(e.currentTarget);
     const email = form.get('email');
     const password = form.get('password');
 
-    if (IsSignUp){
-       sessionStorage.setItem('organizerName', new FormData(e.currentTarget).get('name'));
-       navigate('/organizer/events');
-       return;
+    if (IsSignUp) {
+
+      const name = form.get('name');
+      const res = await fetch(`http://localhost:4000/api/organizer/`, {
+        method: 'POST', headers: { 'Content-Type': `application/json` }, body: JSON.stringify({ name, email, password })
+      })
+      const data = await res.json();
+      if (res.ok) {
+        sessionStorage.setItem('orgID', data._id);
+        sessionStorage.setItem('orgName', data.name);
+        navigate('/organizer/events');
+        return;
+      }
+      else{
+        setFerror(data.err);
+      }
+      return;
     }
     const res = await fetch('http://localhost:4000/api/organizer/login',
-      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})
-    });
+      {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password })
+      });
     const data = await res.json();
     console.log(res.status, data);
-    if(res.ok){
-      sessionStorage.setItem('orgID',data._id);
-      sessionStorage.setItem('orgName',data.name);
+    if (res.ok) {
+      sessionStorage.setItem('orgID', data._id);
+      sessionStorage.setItem('orgName', data.name);
       navigate('/organizer/events');
     }
-    else{
+    else {
       setFerror(data.err);
     }
   }

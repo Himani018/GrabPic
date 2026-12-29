@@ -3,10 +3,17 @@ import Organizer from '../models/organizer.js'
 const createOrganizer = async (req,res)=>{
     try{
         const {name,email,password}=req.body;
+        if(!password || password.length < 8){
+            return res.status(400).json({err:"Password must be at least 8 characters long"})
+        }
+
         const saved= await Organizer.create({name,email,password});
         res.status(201).json({name:saved.name,_id:saved._id});
     }
     catch(err){
+      if(err.code===11000){
+        return res.status(400).json({err:"This email is already registered! Use a different email to continue."});
+      }
       res.status(400).json({err:err.message});
     }
 }

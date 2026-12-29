@@ -1,7 +1,6 @@
 
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getEvents, events } from '../../data/events'
 import '../../style/Organizer.css';
 
 const MAX_ZIP_SIZE = 500 * 1024 * 1024 // 500 MB
@@ -17,21 +16,18 @@ function isZip(file) {
   return file.type === 'application/zip' || file.name.toLowerCase().endsWith('.zip')
 }
 
-function makeEventId() {
-  return Math.random().toString(36).slice(2, 8)
-}
-
 function CreateEventForm() {
   const navigate = useNavigate();
   const [error, seterror] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     seterror('');
 
     const formData = new FormData(e.currentTarget)
     const startDate = formData.get('Sdate')
     const endDate = formData.get('Edate')
+    const name = formData.get('Ename')
     const files = formData.getAll('photos').filter((f) => f.size > 0)
 
     if (endDate < startDate) {
@@ -54,11 +50,22 @@ function CreateEventForm() {
       seterror(`"${bigZip.name}" is larger than 500 MB.`)
       return
     }
-    const eventId = makeEventId()
-    const createdEvents = getEvents().slice(0, -events.length)
-    createdEvents.unshift({ id: eventId, name: formData.get('Ename'), eventDate: startDate, albumEndDate: endDate, status: 'Open' })
-    sessionStorage.setItem('createdEvents', JSON.stringify(createdEvents))
-    navigate(`/organizer/event/${eventId}`)
+    const res = await fetch('http://localhost:4000/api/events', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({organizerId:sessionStorage.getItem('orgID'),name,eventDate: startDate,closeDate: endDate})
+    });
+    const data = await res.json();
+    if (res.ok) {
+      // sessionStorage.setItem('createdEvents', JSON.stringify(createdEvents))
+      navigate(`/organizer/event/${data._id}`);
+
+    }
+    else{
+      seterror(data.err);
+    }
+    // const createdEvents = getEvents().slice(0, -events.length)
+    // createdEvents.unshift({ id: sessionStorage.getItem('eventID'), name: name, eventDate: startDate, albumEndDate: endDate, status: 'Open' });
+
+
   }
 
   return (
