@@ -11,14 +11,14 @@ app.use(express.json());
 
 app.use('/api/organizer',organizerRouter);
 app.use('/api/events',eventRouter);
-connectDB();
+// connectDB();
 const PORT = process.env.PORT;
 
 app.get('/',(req,res)=>{
   res.send("hey");
 })
-// connectDB().then(()=>{
+connectDB().then(()=>{
 app.listen(PORT, ()=>{
   console.log("server is up on :",`http://localhost:${PORT}`);
 })
-// })
+})

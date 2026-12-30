@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 
-function formatEventDate(value) {
+export function formatEventDate(value) {
   return new Date(value).toLocaleDateString('en-GB', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
   });
 }
-function getStatus(closeDate){
+export function getStatus(closeDate){
   return new Date()> new Date(closeDate) ? "Closed" : "Open" ;
   // new Date() is the current date and time.
   // new Date(closeDate) turns the server's date text into a date you can compare.
@@ -52,4 +52,4 @@ function EventsList() {
   )
 }
 
-export default EventsList
+export default EventsList;

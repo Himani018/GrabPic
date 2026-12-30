@@ -1,14 +1,39 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { QRCodeCanvas } from 'qrcode.react'
-import { getEvents, formatDate } from '../../data/events'
-function EventCreated() {
-  const { eventId } = useParams()
-  const event = getEvents().find((item) => item.id === eventId)
-  const qrRef = useRef(null)
-  const [copied, setCopied] = useState(false)
+import { getStatus, formatEventDate } from './EventsList'
 
-  const shareLink = `${window.location.origin}/e/${eventId}`
+function EventCreated() {
+  const [copied, setCopied] = useState(false);
+  const [error, setError] = useState('');
+  const qrRef = useRef(null);
+  const { eventId } = useParams();
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    setData(null);
+    setError('');
+    fetch(`http://localhost:4000/api/events/${eventId}`)
+      .then((res) => {
+
+        if (!res.ok) {
+          return res.json().then((body) => {
+            setError(body.err || 'Event not found.')
+            return null
+          });
+        }
+        return res.json()
+      })
+      .then((data) => {
+        if (data) setData(data);
+      })
+      .catch(() => setError('Could not load the event.'))
+
+  }, [eventId]);
+
+  // const event = getEvents().find((item) => item.id === eventId)
+
+
+  const shareLink = `${window.location.origin}/e/${eventId}`;
 
   const handleCopy = async () => {
     try {
@@ -29,15 +54,33 @@ function EventCreated() {
     link.download = `grabpic-${eventId}.png`
     link.click()
   }
+   if (error) {
+    return (
+      <div className='OrgPage'>
+        <div className='OrgSignIn'>
+          <p className='OrgError'>{error}</p>
+        </div>
+      </div>
+    )
+  }
 
-  if (!event) return <div className='OrgPage'><p>Event not found.</p></div>
+  if (!data) {
+    return (
+      <div className='OrgPage'>
+        <div className='OrgSignIn'>
+          <p className='GreyText'>Loading...</p>
+        </div>
+      </div>
+    )
+  }
+    const status = getStatus(data.closeDate);
 
   return (
     <div className='OrgPage'>
       <div className='OrgSignIn'>
-        <p className='TopLine'>{event.status} event</p>
-        <h1>{event.name}</h1>
-        <p className='GreyText'>{formatDate(event.eventDate)} · Album {event.status === 'Closed' ? 'closed' : 'closes'} {formatDate(event.albumEndDate)}</p>
+        <p className='TopLine'>{status} event</p>
+        <h1>{data.name}</h1>
+        <p className='GreyText'>{formatEventDate(data.eventDate)} · Album {status === 'Closed' ? 'closed' : 'closes'} {formatEventDate(data.closeDate)}</p>
         <form className='forms' >
           <label htmlFor="link">Share Link </label>
           <input id="link" name="link" type="text" value={shareLink} readOnly required />
@@ -65,6 +108,6 @@ function EventCreated() {
       </div>
     </div>
   )
-}
 
+}
 export default EventCreated

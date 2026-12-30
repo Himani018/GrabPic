@@ -51,19 +51,17 @@ function CreateEventForm() {
       return
     }
     const res = await fetch('http://localhost:4000/api/events', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({organizerId:sessionStorage.getItem('orgID'),name,eventDate: startDate,closeDate: endDate})
+      method: 'POST', headers: { 'Content-Type': 'application/json' },body: JSON.stringify({organizerId:sessionStorage.getItem('orgID'),name,eventDate: startDate,closeDate: endDate})
     });
     const data = await res.json();
     if (res.ok) {
-      // sessionStorage.setItem('createdEvents', JSON.stringify(createdEvents))
+
       navigate(`/organizer/event/${data._id}`);
 
     }
     else{
       seterror(data.err);
     }
-    // const createdEvents = getEvents().slice(0, -events.length)
-    // createdEvents.unshift({ id: sessionStorage.getItem('eventID'), name: name, eventDate: startDate, albumEndDate: endDate, status: 'Open' });
 
 
   }
