@@ -10,7 +10,7 @@
 .env.*
 !.env.example
 *.local
-
+uploads/
 # Logs and temporary files
 logs/
 *.log
